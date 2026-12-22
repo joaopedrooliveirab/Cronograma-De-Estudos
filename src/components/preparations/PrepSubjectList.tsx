@@ -75,7 +75,7 @@ export function PrepSubjectList({ preparationId, sessions, onRegister }: PrepSub
   return (
     <section className="space-y-4" aria-labelledby="prep-subjects-title">
       <div className="flex items-center justify-between gap-3">
-        <h2 id="prep-subjects-title" className="section-title flex items-center gap-2 text-accent before:h-5 before:w-1 before:rounded-full before:bg-accent">
+        <h2 id="prep-subjects-title" className="section-heading">
           Matérias da preparação
         </h2>
         <button type="button" className="btn" onClick={() => setCreating(true)}>
@@ -91,16 +91,16 @@ export function PrepSubjectList({ preparationId, sessions, onRegister }: PrepSub
             const totals = questionTotals(sessions.filter((x) => x.prepSubjectId === s.id));
             const pct = totals.rate === null ? 0 : Math.round(totals.rate * 100);
             return (
-              <li key={s.id} className="card flex flex-col gap-4">
+              <li key={s.id} className="card card-interactive flex flex-col gap-4">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="min-w-0 truncate font-semibold" title={s.name}>{s.name}</h3>
-                  <span className={`text-xl font-bold tabular-nums ${totals.rate === null ? "text-muted" : "text-cyan"}`}>
+                  <h3 className="section-title min-w-0 truncate text-base" title={s.name}>{s.name}</h3>
+                  <span className={`text-xl font-semibold tabular-nums ${totals.rate === null ? "text-muted" : "text-accent"}`}>
                     {formatPercent(totals.rate)}
                   </span>
                 </div>
                 <div>
                   <div
-                    className="h-2.5 overflow-hidden rounded-full bg-surface-2"
+                    className="progress"
                     role="progressbar"
                     aria-valuemin={0}
                     aria-valuemax={100}
@@ -108,7 +108,7 @@ export function PrepSubjectList({ preparationId, sessions, onRegister }: PrepSub
                     aria-label={`Aproveitamento em ${s.name}`}
                   >
                     <div
-                      className={`h-full rounded-full transition-all duration-500 ${totals.rate === null ? "" : rateTone(totals.rate)}`}
+                      className={`progress-bar ${totals.rate === null ? "" : rateTone(totals.rate)}`}
                       style={{ width: `${pct}%` }}
                     />
                   </div>

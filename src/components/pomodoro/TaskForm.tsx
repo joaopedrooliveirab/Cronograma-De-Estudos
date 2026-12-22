@@ -26,7 +26,7 @@ export function TaskForm({ task, onClose }: { task?: Task; onClose: () => void }
   return (
     <Modal title={task ? "Editar tarefa" : "Nova tarefa"} onClose={onClose}>
       {data.subjects.length === 0 ? (
-        <p className="text-sm text-warning">Cadastre uma matéria na página Matérias antes de criar tarefas.</p>
+        <p className="feedback-warning">Cadastre uma matéria na página Matérias antes de criar tarefas.</p>
       ) : (
         <form onSubmit={submit} className="space-y-4">
           <div>

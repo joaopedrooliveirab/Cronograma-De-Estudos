@@ -1,6 +1,7 @@
 "use client";
 
 import { AlertTriangle } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { DataPanel } from "@/components/layout/DataPanel";
 import { MiniTimer } from "@/components/layout/MiniTimer";
@@ -12,7 +13,7 @@ function Banner({ children }: { children: ReactNode }) {
   return (
     <div
       role="alert"
-      className="mb-4 flex items-start gap-3 rounded-2xl border border-warning/50 bg-warning/10 p-3 text-sm text-warning"
+      className="feedback-warning mb-4 flex items-start gap-3"
     >
       <AlertTriangle size={18} className="mt-0.5 shrink-0" />
       <div>{children}</div>
@@ -23,6 +24,7 @@ function Banner({ children }: { children: ReactNode }) {
 export function AppShell({ children }: { children: ReactNode }) {
   const { hydrated, blocked, blockedReason, stale, saveError } = useAppData();
   const [dataOpen, setDataOpen] = useState(false);
+  const pathname = usePathname();
 
   let content: ReactNode;
   if (!hydrated) {
@@ -38,7 +40,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     // Em estado desatualizado, todos os controles que modificam dados ficam desabilitados.
     content = (
       <fieldset disabled={stale} className="m-0 min-w-0 border-0 p-0">
-        {children}
+        <div key={pathname} className="animate-page">{children}</div>
       </fieldset>
     );
   }
@@ -47,7 +49,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <>
       <Sidebar onOpenData={() => setDataOpen(true)} />
       <MobileNav onOpenData={() => setDataOpen(true)} />
-      <main className="min-h-screen px-4 pb-24 pt-6 md:ml-60 md:px-10 md:pb-10 md:pt-8">
+      <main className="min-h-screen px-4 pb-24 pt-6 md:ml-(--sidebar-width) md:px-10 md:pb-10 md:pt-8">
         {blocked && (
           <Banner>
             <strong>Dados salvos ilegíveis.</strong> {blockedReason} O conteúdo original foi

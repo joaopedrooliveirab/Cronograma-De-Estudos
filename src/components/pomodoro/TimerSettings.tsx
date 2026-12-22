@@ -35,7 +35,7 @@ export function TimerSettings() {
         </div>
       </div>
       {message && (
-        <p className={message.ok ? "text-sm text-success" : "field-error"} role={message.ok ? "status" : "alert"}>
+        <p className={message.ok ? "feedback-success mt-2" : "field-error"} role={message.ok ? "status" : "alert"}>
           {message.text}
         </p>
       )}

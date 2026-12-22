@@ -15,7 +15,7 @@ export function PeriodNav({ period, now, onKind, onShift, onToday }: PeriodNavPr
   const isCurrent = !canGoNext(period, now);
   return (
     <div className="mb-4 flex flex-wrap items-center gap-3">
-      <div className="flex rounded-lg border border-border bg-surface p-1" role="tablist" aria-label="Período">
+      <div className="flex rounded-control border border-border bg-surface p-1" role="tablist" aria-label="Período">
         {PERIOD_OPTIONS.map((option) => (
           <button
             key={option.value}
@@ -23,8 +23,8 @@ export function PeriodNav({ period, now, onKind, onShift, onToday }: PeriodNavPr
             role="tab"
             aria-selected={period.kind === option.value}
             onClick={() => onKind(option.value)}
-            className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-              period.kind === option.value ? "bg-accent text-bg" : "text-muted hover:text-text"
+            className={`rounded-tag px-3 py-1.5 text-sm font-medium transition-colors duration-(--dur-button) ease-standard ${
+              period.kind === option.value ? "bg-primary text-primary-fg" : "text-muted hover:bg-surface-2 hover:text-text"
             }`}
           >
             {option.label}

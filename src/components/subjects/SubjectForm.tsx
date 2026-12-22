@@ -47,7 +47,7 @@ export function SubjectForm({ subject, onClose }: { subject?: Subject; onClose: 
               type="color"
               value={color}
               onChange={(e) => setColor(e.target.value)}
-              className="h-10 w-14 cursor-pointer rounded-lg border border-border bg-bg"
+              className="h-10 w-14 cursor-pointer rounded-control border border-border-strong bg-surface"
             />
             <div className="flex gap-1.5">
               {DEFAULT_COLORS.map((c) => (
@@ -56,7 +56,7 @@ export function SubjectForm({ subject, onClose }: { subject?: Subject; onClose: 
                   type="button"
                   aria-label={`Usar a cor ${c}`}
                   onClick={() => setColor(c)}
-                  className="h-7 w-7 rounded-full border border-border transition duration-200 hover:scale-110 hover:border-text"
+                  className="h-7 w-7 rounded-full border border-border-strong transition duration-(--dur-button) ease-standard hover:scale-110 hover:border-text active:scale-95"
                   style={{ backgroundColor: c }}
                 />
               ))}

@@ -76,7 +76,7 @@ export function SessionForm({ preparation, session, initialSubjectId, onClose }:
             <input id="session-correct" className="input" inputMode="numeric" value={correct} onChange={(e) => setCorrect(e.target.value)} />
           </div>
         </div>
-        <p className="rounded-lg bg-bg px-3 py-2 text-sm text-muted" aria-live="polite">
+        <p className="rounded-control bg-surface-2 px-3 py-2 text-sm text-muted" aria-live="polite">
           Erros: <strong className="text-text">{valid ? answeredN - correctN : "—"}</strong> · Aproveitamento:{" "}
           <strong className="text-text">{valid ? formatPercent(correctN / answeredN) : "—"}</strong>
         </p>

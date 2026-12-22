@@ -23,7 +23,7 @@ export function WeekGrid({ entries, subjects, onSelect }: WeekGridProps) {
       <div className="grid min-w-[760px]" style={{ gridTemplateColumns: "56px repeat(7, minmax(0, 1fr))" }}>
         <div className="border-b border-border" />
         {WEEKDAYS.map((name) => (
-          <div key={name} className="border-b border-l border-border bg-surface-2/40 px-2 py-2.5 text-center text-sm font-semibold">
+          <div key={name} className="border-b border-l border-border bg-surface-2 px-2 py-2.5 text-center text-sm font-semibold">
             {name}
           </div>
         ))}
@@ -62,8 +62,8 @@ export function WeekGrid({ entries, subjects, onSelect }: WeekGridProps) {
                     type="button"
                     onClick={() => onSelect(entry)}
                     title={`${label} · ${formatTime(entry.startMinutes)}–${formatTime(entry.endMinutes)}${study ? "" : " (pessoal)"}`}
-                    className={`absolute inset-x-1 overflow-hidden rounded-md px-1.5 py-1 text-left text-xs leading-tight shadow-sm transition duration-200 hover:z-10 hover:brightness-110 hover:shadow-lg ${
-                      study ? "" : "border border-dashed border-muted bg-surface-2 text-muted"
+                    className={`absolute inset-x-1 overflow-hidden rounded-tag px-1.5 py-1 text-left text-xs leading-tight shadow-card transition duration-(--dur-card) ease-standard hover:z-10 hover:-translate-y-px hover:shadow-pop ${
+                      study ? "" : "border border-dashed border-taupe bg-surface-2 text-muted"
                     }`}
                     style={{
                       top,

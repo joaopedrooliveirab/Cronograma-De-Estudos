@@ -114,13 +114,18 @@ documento registra as decisões de projeto que a stack deixa em aberto.
 - **Alternatives**: Zod (boa opção, mas dependência extra para um único esquema); importação
   parcial/mesclada (fora do escopo).
 
-## 7. Interface e tema
+## 7. Interface e identidade visual
 
-- **Decision**: tema escuro único, definido por variáveis CSS em `globals.css` e mapeado no
-  Tailwind: fundo quase preto azulado, superfícies em tons de índigo, acento roxo, secundário azul
-  e destaque ciano. Navegação lateral fixa no desktop e barra inferior no celular. Ícones Lucide.
-  Cores das matérias escolhidas pelo usuário em um seletor de cor.
-- **Rationale**: identidade consistente por tokens; sem sistema de design externo.
+- **Decision**: design system próprio *Organic Editorial* ([docs/design-system.md](../../docs/design-system.md)),
+  com tema claro: fundo marfim, superfícies claras, navegação lateral em grafite, areia e taupe
+  como apoio, e verde oliva, terracota e âmbar como cores semânticas (sucesso, erro, alerta).
+  Tokens (cores, tipografia, raios, sombras e movimento) definidos como variáveis CSS em
+  `globals.css` e mapeados no Tailwind. Títulos em Lora e interface em DM Sans, via `next/font`
+  (sem nova dependência). Navegação lateral fixa no desktop e barra inferior no celular. Ícones
+  Lucide. Cores das matérias escolhidas pelo usuário em um seletor de cor.
+- **Rationale**: identidade consistente por tokens centralizados; sistema de design próprio e
+  documentado, sem biblioteca externa de componentes. Movimento discreto, com suporte a
+  `prefers-reduced-motion`.
 - **Calendário semanal**: grade de 7 colunas (segunda a domingo) com linhas por hora; entradas
   posicionadas por horário de início e duração. No celular, rolagem horizontal da grade dentro do
   próprio calendário (os formulários não rolam na horizontal, SC-010). Compromissos pessoais usam

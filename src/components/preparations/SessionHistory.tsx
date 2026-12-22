@@ -61,15 +61,15 @@ export function SessionHistory({ sessions, onEdit }: SessionHistoryProps) {
             aproveitamento <strong className="text-text">{formatPercent(totals.rate)}</strong>
           </p>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[480px] text-sm">
+            <table className="data-table w-full min-w-[480px] text-sm">
               <thead>
-                <tr className="text-left text-xs text-muted">
-                  <th className="py-1 pr-2 font-medium">Data</th>
-                  <th className="py-1 pr-2 font-medium">Matéria</th>
-                  <th className="py-1 pr-2 text-right font-medium">Resp.</th>
-                  <th className="py-1 pr-2 text-right font-medium">Acertos</th>
-                  <th className="py-1 pr-2 text-right font-medium">Erros</th>
-                  <th className="py-1 pr-2 text-right font-medium">Aprov.</th>
+                <tr>
+                  <th className="">Data</th>
+                  <th className="">Matéria</th>
+                  <th className="text-right">Resp.</th>
+                  <th className="text-right">Acertos</th>
+                  <th className="text-right">Erros</th>
+                  <th className="text-right">Aprov.</th>
                   <th />
                 </tr>
               </thead>
@@ -77,7 +77,7 @@ export function SessionHistory({ sessions, onEdit }: SessionHistoryProps) {
                 {visible.map((s) => {
                   const exists = data.prepSubjects.some((p) => p.id === s.prepSubjectId);
                   return (
-                    <tr key={s.id} className="border-t border-border">
+                    <tr key={s.id}>
                       <td className="py-2 pr-2">{dateFromKey(s.date).toLocaleDateString("pt-BR")}</td>
                       <td className="py-2 pr-2">{resolvePrepSubjectName(data.prepSubjects, s)}</td>
                       <td className="py-2 pr-2 text-right tabular-nums">{s.answered}</td>

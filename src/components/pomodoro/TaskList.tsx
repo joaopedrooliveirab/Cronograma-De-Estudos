@@ -42,12 +42,12 @@ export function TaskList() {
             return (
               <li
                 key={task.id}
-                className={`group flex items-center gap-3 rounded-xl border bg-bg/60 px-3.5 py-3 transition duration-200 hover:bg-surface-2/60 ${
-                  selected ? "border-accent shadow-md shadow-accent/10" : "border-border hover:border-border-strong"
+                className={`card-interactive flex items-center gap-3 rounded-control border bg-bg px-3.5 py-3 ${
+                  selected ? "border-accent" : "border-border"
                 } ${isDone ? "opacity-70" : ""}`}
               >
                 <span
-                  className="h-3 w-3 shrink-0 rounded-full ring-4 ring-white/5"
+                  className="h-3 w-3 shrink-0 rounded-full"
                   style={{ backgroundColor: subject?.color ?? FALLBACK_SUBJECT_COLOR }}
                   title={subject?.name}
                 />
@@ -58,7 +58,7 @@ export function TaskList() {
                   <p className="truncate text-xs text-muted">{subject?.name}</p>
                   <div className="mt-2 flex items-center gap-2">
                     <div
-                      className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2"
+                      className="progress h-1.5 flex-1"
                       role="progressbar"
                       aria-valuemin={0}
                       aria-valuemax={task.estimatedPomodoros}
@@ -66,12 +66,12 @@ export function TaskList() {
                       aria-label={`Pomodoros de “${task.description}”`}
                     >
                       <div
-                        className={`h-full rounded-full transition-all duration-500 ${
+                        className={`progress-bar ${
                           count > task.estimatedPomodoros
                             ? "bg-warning"
                             : isDone
                               ? "bg-success"
-                              : "bg-gradient-to-r from-accent to-cyan"
+                              : "bg-accent"
                         }`}
                         style={{ width: `${Math.min(100, (count / task.estimatedPomodoros) * 100)}%` }}
                       />

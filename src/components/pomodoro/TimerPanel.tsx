@@ -19,10 +19,10 @@ export function TimerPanel() {
   return (
     <div className="card flex flex-col items-center gap-6 py-8">
       <TimerRing progress={progress} color={study ? COLOR.accent : COLOR.success}>
-        <span className={`chip ${study ? "bg-accent/15 text-accent" : "bg-success/15 text-success"}`}>
+        <span className={`chip ${study ? "bg-surface-2 text-accent" : "bg-success/15 text-success"}`}>
           {study ? "Estudo" : "Descanso"}
         </span>
-        <div className="mt-2 text-5xl font-bold tabular-nums tracking-tight" role="timer" aria-live="off">
+        <div className="mt-2 text-5xl font-semibold tabular-nums tracking-tight" role="timer" aria-live="off">
           {formatClock(timer.remainingMs)}
         </div>
         <p className="mt-1 max-w-[70%] truncate text-xs text-muted">
@@ -31,7 +31,7 @@ export function TimerPanel() {
       </TimerRing>
 
       {timer.finished && timer.status === "idle" && (
-        <p className="text-sm font-medium text-success" role="status">
+        <p className="feedback-success" role="status">
           Ciclo concluído! {timer.phase === "break" ? "Hora do descanso." : "Pronto para estudar."}
         </p>
       )}
@@ -91,7 +91,7 @@ export function TimerPanel() {
         </div>
       </div>
       {data.subjects.length === 0 && (
-        <p className="text-sm text-warning">Cadastre uma matéria na página Matérias para começar a estudar.</p>
+        <p className="feedback-warning">Cadastre uma matéria na página Matérias para começar a estudar.</p>
       )}
     </div>
   );

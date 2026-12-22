@@ -66,7 +66,7 @@ export default function PreparationsPage() {
 
       {knownIds.length === 0 ? (
         <div className="card flex flex-col items-center gap-4 px-6 py-14 text-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+          <span className="flex h-14 w-14 items-center justify-center rounded-card bg-surface-2 text-accent">
             <GraduationCap size={28} />
           </span>
           <div className="space-y-1">
@@ -103,7 +103,7 @@ export default function PreparationsPage() {
             </div>
             {preparation && (
               <div className="flex items-center gap-2">
-                {kindLabel && <span className="chip bg-blue/15 text-blue">{kindLabel}</span>}
+                {kindLabel && <span className="chip bg-surface-2 text-text">{kindLabel}</span>}
                 <button type="button" className="btn" onClick={() => setEditingPrep(true)}>
                   <Pencil size={16} /> Editar
                 </button>
@@ -115,14 +115,14 @@ export default function PreparationsPage() {
           </div>
 
           {archivedSelected && (
-            <p className="rounded-2xl border border-border-strong bg-surface/60 p-4 text-sm text-muted">
+            <p className="rounded-card border border-border-strong bg-surface p-4 text-sm text-muted">
               <strong className="text-text">{archivedSelected.name}</strong> foi excluída. O histórico
               de questões foi mantido e segue nos indicadores.
             </p>
           )}
 
           <section className="space-y-4" aria-labelledby="prep-totals-title">
-            <h2 id="prep-totals-title" className="section-title flex items-center gap-2 text-cyan before:h-5 before:w-1 before:rounded-full before:bg-cyan">
+            <h2 id="prep-totals-title" className="section-heading">
               Desempenho geral
             </h2>
             <QuestionCards stats={totals} />

@@ -1,112 +1,228 @@
 @import "tailwindcss";
 
 /*
- * Midnight Aurora — fonte única das cores e estilos reutilizáveis.
- * Componentes usam as classes utilitárias do Tailwind (bg-surface, text-accent…)
- * ou as classes de @layer components abaixo; gráficos usam src/lib/theme.ts.
+ * Organic Editorial — design system do Cronograma Orgânico.
+ * Esta é a ÚNICA fonte de valores visuais (cores, tipografia, raios, sombras, movimento).
+ * Componentes usam as utilidades geradas por @theme (bg-surface, text-muted, rounded-card,
+ * shadow-card, ease-standard…) e as classes de @layer components. Documentação: docs/design-system.md
  */
+
+/* 1. Paleta base e tokens semânticos ------------------------------------- */
 :root {
-  --bg: #0b1020;
-  --surface: #151d30;
-  --surface-2: #1d2740;
-  --border: #2a3654;
-  --border-strong: #3b4a70;
-  --text: #f1f5f9;
-  --muted: #9aa8c2;
-  --accent: #a78bfa;
-  --blue: #60a5fa;
-  --cyan: #22d3ee;
-  --success: #34d399;
-  --warning: #fbbf24;
-  --danger: #fb7185;
-  --radius-card: 1rem;
+  /* Paleta de marca */
+  --graphite: #2e2e33;
+  --slate: #4b4e57;
+  --sand: #cbbba0;
+  --ivory: #f3efe6;
+  --taupe: #8b7e6a;
+
+  /* Derivadas da marca */
+  --paper: #fbf9f4; /* superfície de cards, mais clara que o fundo */
+  --sand-soft: #e8e0cf; /* superfície secundária, trilhas de progresso */
+  --line: #ddd4c2; /* bordas sutis */
+  --graphite-hover: #3a3b41; /* hover na navegação escura */
+
+  /* Semânticas (texto ≥ 4,5:1 sobre marfim e papel) */
+  --olive: #5c6b2f; /* sucesso */
+  --terracotta: #a8452e; /* erro */
+  --amber: #855700; /* alerta */
+  --muted-ink: #66635b; /* texto secundário */
+
+  /* Layout */
+  --sidebar-width: 15rem;
+
+  /* Movimento */
+  --dur-button: 150ms;
+  --dur-card: 200ms;
+  --dur-overlay: 250ms; /* modais e formulários */
+  --dur-page: 250ms;
+  --dur-chart: 400ms;
+  --ease-standard-value: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-text: var(--text);
-  --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-blue: var(--blue);
-  --color-cyan: var(--cyan);
-  --color-danger: var(--danger);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Cores semânticas (utilidades: bg-bg, bg-surface, text-muted, border-border…) */
+  --color-bg: var(--ivory);
+  --color-surface: var(--paper);
+  --color-surface-2: var(--sand-soft);
+  --color-border: var(--line);
+  --color-border-strong: var(--sand);
+  --color-text: var(--graphite);
+  --color-muted: var(--muted-ink);
+  --color-primary: var(--graphite);
+  --color-primary-fg: var(--ivory);
+  --color-accent: var(--slate);
+  --color-sand: var(--sand);
+  --color-taupe: var(--taupe);
+  --color-success: var(--olive);
+  --color-warning: var(--amber);
+  --color-danger: var(--terracotta);
+  --color-sidebar: var(--graphite);
+  --color-sidebar-hover: var(--graphite-hover);
+  --color-sidebar-active: var(--slate);
+  --color-sidebar-text: var(--ivory);
+  --color-sidebar-muted: var(--sand);
+
+  /* Tipografia */
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-display: var(--font-lora), Georgia, serif;
+
+  /* Raios */
+  --radius-tag: 0.375rem;
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+
+  /* Sombras */
+  --shadow-card: 0 1px 2px rgb(46 46 51 / 0.06), 0 4px 14px -6px rgb(46 46 51 / 0.1);
+  --shadow-pop: 0 10px 26px -10px rgb(46 46 51 / 0.28);
+  --shadow-modal: 0 28px 56px -16px rgb(46 46 51 / 0.45);
+
+  /* Curva de animação */
+  --ease-standard: var(--ease-standard-value);
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   min-height: 100vh;
-  color: var(--text);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
-  line-height: 1.5;
+  background: var(--ivory);
+  color: var(--graphite);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  background-color: var(--bg);
-  /* Aurora: brilho discreto no topo, sem competir com o conteúdo */
-  background-image:
-    radial-gradient(60rem 28rem at 85% -10%, rgb(167 139 250 / 0.12), transparent 60%),
-    radial-gradient(48rem 24rem at 0% 0%, rgb(34 211 238 / 0.07), transparent 60%);
-  background-attachment: fixed;
 }
 
+/* 2. Foco e seleção ----------------------------------------------------- */
 :focus-visible {
-  outline: 2px solid var(--cyan);
+  outline: 2px solid var(--slate);
   outline-offset: 2px;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-tag);
+}
+[data-surface="dark"] :focus-visible {
+  outline-color: var(--sand);
+}
+::selection {
+  background: rgb(203 187 160 / 0.6);
 }
 
-::selection {
-  background: rgb(167 139 250 / 0.35);
+/* 3. Movimento ---------------------------------------------------------- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
+/* 4. Componentes -------------------------------------------------------- */
 @layer components {
-  .card {
-    @apply rounded-2xl border border-border bg-surface p-5 shadow-lg shadow-black/20 transition-colors duration-200 hover:border-border-strong;
+  /* Tipografia */
+  .page-title {
+    @apply font-display text-3xl font-semibold tracking-tight text-text;
   }
   .section-title {
-    @apply text-lg font-semibold tracking-tight;
+    @apply font-display text-lg font-semibold tracking-tight text-text;
   }
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface-2 px-3.5 py-2 text-sm font-medium text-text transition duration-200 hover:border-accent hover:bg-surface-2 hover:-translate-y-px active:translate-y-0 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-border;
+  .section-heading {
+    @apply font-display text-lg font-semibold tracking-tight text-text flex items-center gap-2 before:h-5 before:w-1 before:rounded-full before:bg-taupe;
   }
-  /* Texto escuro sobre o gradiente claro garante contraste (≈ 8:1) */
-  .btn-primary {
-    @apply border-transparent bg-gradient-to-r from-accent to-blue font-semibold text-bg shadow-md shadow-accent/20 hover:border-transparent hover:brightness-110;
-  }
-  .btn-danger {
-    @apply text-danger hover:border-danger hover:bg-danger/10;
-  }
-  .btn-icon {
-    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg border border-transparent text-muted transition duration-200 hover:border-border hover:bg-surface-2 hover:text-text disabled:cursor-not-allowed disabled:opacity-50;
-  }
-  .input {
-    @apply w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text outline-none transition duration-200 placeholder:text-muted/70 hover:border-border-strong focus:border-cyan focus:ring-2 focus:ring-cyan/25 disabled:opacity-50;
+  .stat-value {
+    @apply text-3xl font-semibold tracking-tight tabular-nums;
   }
   .label {
     @apply mb-1.5 block text-xs font-medium tracking-wide text-muted;
   }
-  .field-error {
-    @apply mt-2 text-sm text-danger;
+
+  /* Cards */
+  .card {
+    @apply rounded-card border border-border bg-surface p-5 shadow-card;
   }
+  .card-interactive {
+    @apply transition duration-(--dur-card) ease-standard hover:-translate-y-0.5 hover:border-border-strong hover:shadow-pop;
+  }
+
+  /* Botões: normal, hover, foco (global), pressionado, desabilitado */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-control border border-border-strong bg-surface px-3.5 py-2 text-sm font-medium text-text transition duration-(--dur-button) ease-standard hover:bg-surface-2 active:scale-[0.98] active:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-surface disabled:active:scale-100;
+  }
+  .btn-primary {
+    @apply border-transparent bg-primary font-semibold text-primary-fg hover:bg-accent active:bg-primary disabled:hover:bg-primary;
+  }
+  .btn-danger {
+    @apply text-danger hover:border-danger hover:bg-danger/10 active:bg-danger/20;
+  }
+  .btn-icon {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-control border border-transparent text-muted transition duration-(--dur-button) ease-standard hover:bg-surface-2 hover:text-text active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Campos de formulário */
+  .input {
+    @apply w-full rounded-control border border-border-strong bg-surface px-3 py-2 text-sm text-text outline-none transition duration-(--dur-button) ease-standard placeholder:text-muted/70 hover:border-taupe focus:border-accent focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-border-strong;
+  }
+
+  /* Rótulos e mensagens */
   .chip {
     @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .feedback {
+    @apply rounded-control border px-3 py-2 text-sm;
+  }
+  .feedback-success {
+    @apply rounded-control border px-3 py-2 text-sm border-success/40 bg-success/10 text-success;
+  }
+  .feedback-warning {
+    @apply rounded-control border px-3 py-2 text-sm border-warning/40 bg-warning/10 text-warning;
+  }
+  .feedback-danger,
+  .field-error {
+    @apply rounded-control border px-3 py-2 text-sm border-danger/40 bg-danger/10 text-danger;
+  }
+  .field-error {
+    @apply mt-2;
+  }
+
+  /* Indicadores de progresso (linear) */
+  .progress {
+    @apply h-2.5 overflow-hidden rounded-full bg-surface-2;
+  }
+  .progress-bar {
+    @apply h-full rounded-full transition-[width] duration-(--dur-chart) ease-standard;
+  }
+
+  /* Tabelas */
+  .data-table th {
+    @apply py-2 pr-2 text-left text-xs font-medium tracking-wide text-muted;
+  }
+  .data-table tbody tr {
+    @apply border-t border-border transition-colors duration-(--dur-button) hover:bg-surface-2/60;
+  }
+
+  /* Entrada de conteúdo e sobreposições */
+  .animate-page {
+    animation: rise-in var(--dur-page) var(--ease-standard-value) backwards;
+  }
+  .animate-overlay {
+    animation: fade-in var(--dur-overlay) var(--ease-standard-value) backwards;
+  }
+  .animate-modal {
+    animation: pop-in var(--dur-overlay) var(--ease-standard-value) backwards;
   }
 }

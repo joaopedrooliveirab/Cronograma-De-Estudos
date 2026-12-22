@@ -72,7 +72,7 @@ export function EntryForm({ entry, defaultWeekday = 0, onClose }: EntryFormProps
                 role="radio"
                 aria-checked={kind === value}
                 onClick={() => setKind(value)}
-                className={`btn ${kind === value ? "border-accent text-cyan" : ""}`}
+                className={`btn ${kind === value ? "border-accent bg-surface-2 font-semibold" : ""}`}
               >
                 {value === "study" ? "Atividade de estudo" : "Compromisso pessoal"}
               </button>
@@ -92,7 +92,7 @@ export function EntryForm({ entry, defaultWeekday = 0, onClose }: EntryFormProps
                 ))}
               </select>
               {noSubjects && (
-                <p className="mt-2 text-sm text-warning">Cadastre uma matéria na página Matérias primeiro.</p>
+                <p className="feedback-warning mt-2">Cadastre uma matéria na página Matérias primeiro.</p>
               )}
             </div>
           ) : (

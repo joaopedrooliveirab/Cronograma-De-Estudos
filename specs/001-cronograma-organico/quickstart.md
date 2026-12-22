@@ -93,10 +93,13 @@ Cada bloco cobre os cenários de aceitação da história indicada. Marque o res
 8. Importação com falha de gravação (armazenamento cheio): os dados anteriores continuam visíveis
    e salvos, e o usuário vê o motivo.
 
-### Responsividade e tema (SC-010)
+### Responsividade e identidade visual (SC-010)
 
 - Repetir os fluxos principais em largura de celular e de desktop: sem rolagem horizontal nos
-  formulários; navegação lateral no desktop e inferior no celular; tema escuro consistente.
+  formulários; navegação lateral no desktop e inferior no celular.
+- Conferir a identidade *Organic Editorial* ([docs/design-system.md](../../docs/design-system.md)) em
+  todas as páginas: fundo marfim, navegação em grafite, títulos serifados (Lora), cores
+  semânticas (oliva, terracota, âmbar) e foco visível ao navegar pelo teclado.
 
 ## Resultado esperado
 

@@ -19,7 +19,7 @@ export function TimerRing({ progress, color, children }: TimerRingProps) {
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[260px]">
       <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="h-full w-full -rotate-90" aria-hidden>
-        <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} fill="none" stroke="var(--surface-2)" strokeWidth={STROKE} />
+        <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} fill="none" stroke="var(--sand-soft)" strokeWidth={STROKE} />
         <circle
           cx={SIZE / 2}
           cy={SIZE / 2}
@@ -30,7 +30,7 @@ export function TimerRing({ progress, color, children }: TimerRingProps) {
           strokeLinecap="round"
           strokeDasharray={CIRCUMFERENCE}
           strokeDashoffset={CIRCUMFERENCE * (1 - clamped)}
-          style={{ transition: "stroke-dashoffset 1s linear, stroke 0.3s", filter: `drop-shadow(0 0 8px ${color})` }}
+          style={{ transition: "stroke-dashoffset 1s linear, stroke var(--dur-card)" }}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">{children}</div>

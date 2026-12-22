@@ -26,7 +26,7 @@ description: "Task list for Cronograma Orgânico MVP"
 
 - [X] T001 Inicializar o Next.js (App Router, TypeScript, Tailwind CSS, diretório `src/`, alias `@/*`) no diretório raiz do projeto, sem criar subpasta nem executar `git init`. Antes, listar `.specify/`, `.claude/` e `specs/`; se `create-next-app` recusar o diretório, gerar o scaffold em pasta temporária fora do projeto e copiar apenas os arquivos do scaffold, sem sobrescrever esses diretórios. Depois, conferir que os três continuam intactos.
 - [X] T002 Instalar `recharts` e `lucide-react` e configurar `next.config.ts` com `output: 'export'` e `images: { unoptimized: true }`; conferir que `npm run build` gera `out/`.
-- [X] T003 [P] Definir o tema escuro (fundo azul-noite, superfícies índigo, acento roxo, secundário azul, destaque ciano) como variáveis CSS e tokens do Tailwind em `src/app/globals.css`.
+- [X] T003 [P] Definir os design tokens do *Organic Editorial* (cores marfim/grafite/ardósia/areia/taupe e semânticas oliva/terracota/âmbar, tipografia, raios, sombras e movimento — ver `docs/design-system.md`) como variáveis CSS e tokens do Tailwind em `src/app/globals.css`.
 
 ---
 
@@ -127,7 +127,7 @@ description: "Task list for Cronograma Orgânico MVP"
 
 **Purpose**: Qualidade final e validação manual dos cenários de aceitação.
 
-- [X] T031 [P] Revisar responsividade e identidade visual de todas as páginas (largura de celular e de desktop, sem rolagem horizontal nos formulários, tema consistente) (FR-037, SC-010).
+- [X] T031 [P] Revisar responsividade e identidade visual de todas as páginas (largura de celular e de desktop, sem rolagem horizontal nos formulários, identidade Organic Editorial consistente) (FR-037, SC-010).
 - [X] T032 [P] Revisar nomes, remover código morto e duplicação, e garantir que regras de negócio estejam em `src/lib/` e não nas páginas (Princípios I a IV).
 - [X] T033 Executar `npm run build`, corrigir erros de tipo e de lint, e servir `out/` para confirmar a exportação estática pronta para a Vercel.
 - [X] T034 Executar o roteiro completo de [quickstart.md](quickstart.md) (blocos P1 a P5 e responsividade), registrar o resultado de cada passo e corrigir falhas até que todos os cenários de aceitação passem (SC-011).

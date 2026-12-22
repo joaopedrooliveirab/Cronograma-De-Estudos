@@ -32,6 +32,8 @@ registros históricos. O build é exportação estática, pronta para a Vercel. 
 
 **Constraints**: Sem backend, autenticação, banco externo ou integrações; exportação estática (`output: 'export'`); dados só no navegador
 
+**Identidade visual**: design system *Organic Editorial* — fundo marfim, superfícies claras, navegação lateral em grafite, areia/taupe como apoio, verde oliva/terracota/âmbar como cores semânticas; títulos em Lora e interface em DM Sans (via `next/font`); tokens centralizados em `src/app/globals.css` e `src/lib/theme.ts`; movimento discreto (150–400 ms) respeitando `prefers-reduced-motion`. Detalhes em [docs/design-system.md](../../docs/design-system.md).
+
 **Scale/Scope**: 1 usuário; 5 páginas; dezenas de matérias e alguns milhares de registros no máximo
 
 ## Constitution Check
@@ -76,7 +78,7 @@ next.config.ts               # output: 'export', images.unoptimized
 src/
 ├── app/                     # Páginas (roteamento nativo)
 │   ├── layout.tsx           # Providers, navegação lateral, mini-timer
-│   ├── globals.css          # Tema escuro e tokens (roxo, azul, ciano)
+│   ├── globals.css          # Design tokens Organic Editorial (cores, raios, sombras, movimento)
 │   ├── page.tsx             # Dashboard
 │   ├── materias/page.tsx
 │   ├── cronograma/page.tsx

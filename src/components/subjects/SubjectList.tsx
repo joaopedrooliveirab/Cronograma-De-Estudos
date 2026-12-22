@@ -26,9 +26,9 @@ export function SubjectList() {
     <>
       <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
         {data.subjects.map((subject) => (
-          <li key={subject.id} className="card flex items-center gap-3">
+          <li key={subject.id} className="card card-interactive flex items-center gap-3">
             <span
-              className="h-4 w-4 shrink-0 rounded-full ring-4 ring-white/5"
+              className="h-4 w-4 shrink-0 rounded-full"
               style={{ backgroundColor: subject.color }}
               aria-hidden
             />

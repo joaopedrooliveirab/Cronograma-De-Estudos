@@ -79,14 +79,14 @@ export function DataPanel({ onClose }: { onClose: () => void }) {
               <Upload size={16} /> Escolher arquivo de backup
             </button>
             {stale && (
-              <p className="mt-2 text-sm text-warning">
+              <p className="feedback-warning mt-2">
                 Importação indisponível: os dados foram alterados em outra aba. Recarregue a página.
               </p>
             )}
           </section>
           {error && <p className="field-error" role="alert">{error}</p>}
           {done && (
-            <p className="text-sm text-success" role="status">
+            <p className="feedback-success" role="status">
               Backup importado com sucesso.
             </p>
           )}
