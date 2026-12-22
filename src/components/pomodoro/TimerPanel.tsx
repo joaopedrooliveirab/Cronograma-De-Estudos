@@ -1,36 +1,37 @@
 "use client";
 
 import { Pause, Play, RotateCcw } from "lucide-react";
+import { TimerRing } from "@/components/pomodoro/TimerRing";
 import { useAppData } from "@/context/AppDataContext";
 import { usePomodoro } from "@/context/PomodoroContext";
+import { COLOR } from "@/lib/theme";
 import { formatClock } from "@/lib/time";
 
 export function TimerPanel() {
   const { data } = useAppData();
   const timer = usePomodoro();
   const running = timer.status !== "idle";
+  const study = timer.phase === "study";
+  const progress = timer.totalMs > 0 ? 1 - timer.remainingMs / timer.totalMs : 0;
   const pendingTasks = data.tasks.filter((t) => t.status === "pending");
   const tasksOfSubject = pendingTasks.filter((t) => !timer.subject || t.subjectId === timer.subject.id);
 
   return (
-    <div className="card flex flex-col items-center gap-5 py-8">
-      <span
-        className={`rounded-full px-3 py-1 text-xs font-semibold ${
-          timer.phase === "study" ? "bg-accent/20 text-accent" : "bg-cyan/20 text-cyan"
-        }`}
-      >
-        {timer.phase === "study" ? "Estudo" : "Descanso"}
-      </span>
-      <div
-        className="bg-gradient-to-r from-accent via-blue to-cyan bg-clip-text text-7xl font-bold tabular-nums text-transparent"
-        role="timer"
-        aria-live="off"
-      >
-        {formatClock(timer.remainingMs)}
-      </div>
+    <div className="card flex flex-col items-center gap-6 py-8">
+      <TimerRing progress={progress} color={study ? COLOR.accent : COLOR.success}>
+        <span className={`chip ${study ? "bg-accent/15 text-accent" : "bg-success/15 text-success"}`}>
+          {study ? "Estudo" : "Descanso"}
+        </span>
+        <div className="mt-2 text-5xl font-bold tabular-nums tracking-tight" role="timer" aria-live="off">
+          {formatClock(timer.remainingMs)}
+        </div>
+        <p className="mt-1 max-w-[70%] truncate text-xs text-muted">
+          {timer.status === "paused" ? "Pausado" : timer.task?.description ?? timer.subject?.name ?? "Sem matéria"}
+        </p>
+      </TimerRing>
 
       {timer.finished && timer.status === "idle" && (
-        <p className="text-sm text-success" role="status">
+        <p className="text-sm font-medium text-success" role="status">
           Ciclo concluído! {timer.phase === "break" ? "Hora do descanso." : "Pronto para estudar."}
         </p>
       )}

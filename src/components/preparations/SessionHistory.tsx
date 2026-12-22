@@ -39,7 +39,7 @@ export function SessionHistory({ sessions, onEdit }: SessionHistoryProps) {
   return (
     <section className="card space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-semibold">Histórico de questões</h2>
+        <h2 className="section-title">Histórico de questões</h2>
         <select
           className="input w-auto"
           aria-label="Filtrar por matéria"

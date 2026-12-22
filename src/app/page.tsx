@@ -75,7 +75,7 @@ export default function DashboardPage() {
       />
 
       <section className="mb-8 space-y-4" aria-labelledby="dedication-title">
-        <h2 id="dedication-title" className="text-lg font-semibold text-accent">
+        <h2 id="dedication-title" className="section-title flex items-center gap-2 text-accent before:h-5 before:w-1 before:rounded-full before:bg-accent">
           Dedicação aos estudos
         </h2>
         <StudyCards stats={study} />
@@ -87,7 +87,7 @@ export default function DashboardPage() {
       </section>
 
       <section className="space-y-4" aria-labelledby="questions-title">
-        <h2 id="questions-title" className="text-lg font-semibold text-cyan">
+        <h2 id="questions-title" className="section-title flex items-center gap-2 text-cyan before:h-5 before:w-1 before:rounded-full before:bg-cyan">
           Desempenho nas questões
         </h2>
         <div className="flex flex-wrap gap-3">

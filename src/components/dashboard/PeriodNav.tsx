@@ -24,7 +24,7 @@ export function PeriodNav({ period, now, onKind, onShift, onToday }: PeriodNavPr
             aria-selected={period.kind === option.value}
             onClick={() => onKind(option.value)}
             className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-              period.kind === option.value ? "bg-accent text-white" : "text-muted hover:text-text"
+              period.kind === option.value ? "bg-accent text-bg" : "text-muted hover:text-text"
             }`}
           >
             {option.label}

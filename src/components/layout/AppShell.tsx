@@ -12,7 +12,7 @@ function Banner({ children }: { children: ReactNode }) {
   return (
     <div
       role="alert"
-      className="mb-4 flex items-start gap-3 rounded-xl border border-warning/50 bg-warning/10 p-3 text-sm text-warning"
+      className="mb-4 flex items-start gap-3 rounded-2xl border border-warning/50 bg-warning/10 p-3 text-sm text-warning"
     >
       <AlertTriangle size={18} className="mt-0.5 shrink-0" />
       <div>{children}</div>
@@ -47,7 +47,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <>
       <Sidebar onOpenData={() => setDataOpen(true)} />
       <MobileNav onOpenData={() => setDataOpen(true)} />
-      <main className="min-h-screen px-4 pb-24 pt-6 md:ml-60 md:px-8 md:pb-8">
+      <main className="min-h-screen px-4 pb-24 pt-6 md:ml-60 md:px-10 md:pb-10 md:pt-8">
         {blocked && (
           <Banner>
             <strong>Dados salvos ilegíveis.</strong> {blockedReason} O conteúdo original foi

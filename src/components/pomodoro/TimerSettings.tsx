@@ -23,7 +23,7 @@ export function TimerSettings() {
 
   return (
     <form onSubmit={submit} className="card space-y-3">
-      <h2 className="font-semibold">Durações</h2>
+      <h2 className="section-title">Durações</h2>
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label htmlFor="study-min" className="label">Estudo (min)</label>

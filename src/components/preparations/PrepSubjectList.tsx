@@ -58,7 +58,7 @@ export function PrepSubjectList({ preparationId }: { preparationId: string }) {
   return (
     <section className="card space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold">Matérias da preparação</h2>
+        <h2 className="section-title">Matérias da preparação</h2>
         <button type="button" className="btn" onClick={() => setCreating(true)}>
           <Plus size={16} /> Adicionar
         </button>

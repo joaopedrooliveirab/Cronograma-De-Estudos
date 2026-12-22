@@ -26,6 +26,8 @@ interface PomodoroContextValue {
   status: TimerStatus;
   /** Tempo restante exibido, em ms */
   remainingMs: number;
+  /** Duração total do ciclo atual (ou a configurada, se parado), para indicadores visuais */
+  totalMs: number;
   /** Matéria e tarefa efetivas (somente as que ainda existem) */
   subject: Subject | null;
   task: Task | null;
@@ -54,6 +56,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<Phase>("study");
   const [status, setStatus] = useState<TimerStatus>("idle");
   const [remainingMs, setRemainingMs] = useState(0);
+  const [cycleMs, setCycleMs] = useState(0);
   // Seleção feita pelo usuário; enquanto não houver, vale a última usada (FR-012a).
   const [chosen, setChosen] = useState<Target | null>(null);
   const [finished, setFinished] = useState(false);
@@ -120,6 +123,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
 
   const idleMs = (phase === "study" ? studyMinutes : breakMinutes) * 60_000;
   const shownMs = status === "idle" ? idleMs : remainingMs;
+  const totalMs = status === "idle" ? idleMs : cycleMs;
 
   // Título da aba avisa andamento e fim do ciclo.
   useEffect(() => {
@@ -140,6 +144,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
     (ms: number) => {
       endsAt.current = Date.now() + ms;
       setRemainingMs(ms);
+      setCycleMs(ms);
       setStatus("running");
       setFinished(false);
     },
@@ -198,6 +203,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
       phase,
       status,
       remainingMs: shownMs,
+      totalMs,
       subject,
       task,
       finished,
@@ -209,7 +215,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
       resume,
       restart,
     }),
-    [phase, status, shownMs, subject, task, finished, error, selectSubject, selectTask, start, pause, resume, restart],
+    [phase, status, shownMs, totalMs, subject, task, finished, error, selectSubject, selectTask, start, pause, resume, restart],
   );
 
   return <PomodoroContext.Provider value={value}>{children}</PomodoroContext.Provider>;

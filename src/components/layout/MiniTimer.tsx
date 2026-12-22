@@ -14,7 +14,7 @@ export function MiniTimer() {
   return (
     <Link
       href="/pomodoro"
-      className="fixed bottom-16 right-4 z-40 flex items-center gap-2 rounded-full border border-accent bg-surface px-4 py-2 text-sm font-semibold shadow-lg shadow-accent/20 md:bottom-4"
+      className="fixed bottom-16 right-4 z-40 flex items-center gap-2 rounded-full border border-accent/60 bg-surface-2 px-4 py-2 text-sm font-semibold shadow-lg shadow-accent/25 transition duration-200 hover:border-accent hover:-translate-y-0.5 md:bottom-4"
       aria-label="Abrir o Pomodoro"
     >
       <Timer size={16} className={phase === "study" ? "text-accent" : "text-cyan"} />

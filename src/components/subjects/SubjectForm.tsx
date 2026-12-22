@@ -4,9 +4,10 @@ import { useState, type FormEvent } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { useAppData } from "@/context/AppDataContext";
 import { nameTaken } from "@/lib/names";
+import { SUBJECT_COLORS } from "@/lib/theme";
 import type { Subject } from "@/types";
 
-const DEFAULT_COLORS = ["#8b5cf6", "#3b82f6", "#22d3ee", "#34d399", "#fbbf24", "#f472b6", "#fb923c"];
+const DEFAULT_COLORS = SUBJECT_COLORS;
 
 export function SubjectForm({ subject, onClose }: { subject?: Subject; onClose: () => void }) {
   const { data, actions } = useAppData();
@@ -55,7 +56,7 @@ export function SubjectForm({ subject, onClose }: { subject?: Subject; onClose: 
                   type="button"
                   aria-label={`Usar a cor ${c}`}
                   onClick={() => setColor(c)}
-                  className="h-6 w-6 rounded-full border border-border"
+                  className="h-7 w-7 rounded-full border border-border transition duration-200 hover:scale-110 hover:border-text"
                   style={{ backgroundColor: c }}
                 />
               ))}

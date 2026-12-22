@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { useAppData } from "@/context/AppDataContext";
 import { usePomodoro } from "@/context/PomodoroContext";
 import { pomodorosByTask } from "@/lib/stats";
+import { FALLBACK_SUBJECT_COLOR } from "@/lib/theme";
 import type { Task } from "@/types";
 
 export function TaskList() {
@@ -24,7 +25,7 @@ export function TaskList() {
   return (
     <section className="card space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold">Tarefas</h2>
+        <h2 className="section-title">Tarefas</h2>
         <button type="button" className="btn btn-primary" onClick={() => setCreating(true)}>
           <Plus size={16} /> Nova tarefa
         </button>
@@ -41,22 +42,45 @@ export function TaskList() {
             return (
               <li
                 key={task.id}
-                className={`flex items-center gap-3 rounded-lg border bg-bg px-3 py-2 ${
-                  selected ? "border-accent" : "border-border"
-                }`}
+                className={`group flex items-center gap-3 rounded-xl border bg-bg/60 px-3.5 py-3 transition duration-200 hover:bg-surface-2/60 ${
+                  selected ? "border-accent shadow-md shadow-accent/10" : "border-border hover:border-border-strong"
+                } ${isDone ? "opacity-70" : ""}`}
               >
                 <span
-                  className="h-3 w-3 shrink-0 rounded-full"
-                  style={{ backgroundColor: subject?.color ?? "#8b5cf6" }}
+                  className="h-3 w-3 shrink-0 rounded-full ring-4 ring-white/5"
+                  style={{ backgroundColor: subject?.color ?? FALLBACK_SUBJECT_COLOR }}
                   title={subject?.name}
                 />
                 <div className="min-w-0 flex-1">
                   <p className={`truncate text-sm font-medium ${isDone ? "text-muted line-through" : ""}`}>
                     {task.description}
                   </p>
-                  <p className="text-xs text-muted">
-                    {subject?.name} · {count} de {task.estimatedPomodoros} Pomodoro(s)
-                  </p>
+                  <p className="truncate text-xs text-muted">{subject?.name}</p>
+                  <div className="mt-2 flex items-center gap-2">
+                    <div
+                      className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2"
+                      role="progressbar"
+                      aria-valuemin={0}
+                      aria-valuemax={task.estimatedPomodoros}
+                      aria-valuenow={Math.min(count, task.estimatedPomodoros)}
+                      aria-label={`Pomodoros de “${task.description}”`}
+                    >
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${
+                          count > task.estimatedPomodoros
+                            ? "bg-warning"
+                            : isDone
+                              ? "bg-success"
+                              : "bg-gradient-to-r from-accent to-cyan"
+                        }`}
+                        style={{ width: `${Math.min(100, (count / task.estimatedPomodoros) * 100)}%` }}
+                      />
+                    </div>
+                    <span className="shrink-0 text-xs tabular-nums text-muted">
+                      <strong className={count > task.estimatedPomodoros ? "text-warning" : "text-text"}>{count}</strong> de{" "}
+                      {task.estimatedPomodoros} Pomodoro(s)
+                    </span>
+                  </div>
                 </div>
                 {!isDone && (
                   <button
