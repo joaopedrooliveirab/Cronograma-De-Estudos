@@ -9,14 +9,16 @@ import type { Preparation, QuestionSession } from "@/types";
 interface SessionFormProps {
   preparation: Preparation;
   session?: QuestionSession;
+  /** Matéria pré-selecionada ao registrar a partir do card da matéria */
+  initialSubjectId?: string;
   onClose: () => void;
 }
 
-export function SessionForm({ preparation, session, onClose }: SessionFormProps) {
+export function SessionForm({ preparation, session, initialSubjectId, onClose }: SessionFormProps) {
   const { data, actions } = useAppData();
   const subjects = data.prepSubjects.filter((s) => s.preparationId === preparation.id);
   const [date, setDate] = useState(session?.date ?? dateKey(new Date()));
-  const [prepSubjectId, setPrepSubjectId] = useState(session?.prepSubjectId ?? subjects[0]?.id ?? "");
+  const [prepSubjectId, setPrepSubjectId] = useState(session?.prepSubjectId ?? initialSubjectId ?? subjects[0]?.id ?? "");
   const [answered, setAnswered] = useState(session ? String(session.answered) : "");
   const [correct, setCorrect] = useState(session ? String(session.correct) : "");
   const [error, setError] = useState<string | null>(null);

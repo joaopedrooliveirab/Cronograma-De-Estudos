@@ -1,12 +1,15 @@
 "use client";
 
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { ListPlus, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { Modal } from "@/components/ui/Modal";
 import { useAppData } from "@/context/AppDataContext";
 import { nameTaken } from "@/lib/names";
-import type { PrepSubject } from "@/types";
+import { questionTotals } from "@/lib/stats";
+import { formatPercent } from "@/lib/time";
+import type { PrepSubject, QuestionSession } from "@/types";
 
 function PrepSubjectForm({
   preparationId,
@@ -48,7 +51,21 @@ function PrepSubjectForm({
   );
 }
 
-export function PrepSubjectList({ preparationId }: { preparationId: string }) {
+/** Cor da barra conforme o aproveitamento: ≥ 70% verde, ≥ 50% âmbar, abaixo disso coral. */
+function rateTone(rate: number): string {
+  if (rate >= 0.7) return "bg-success";
+  if (rate >= 0.5) return "bg-warning";
+  return "bg-danger";
+}
+
+interface PrepSubjectListProps {
+  preparationId: string;
+  /** Sessões da preparação, usadas para o desempenho de cada matéria */
+  sessions: QuestionSession[];
+  onRegister: (prepSubjectId: string) => void;
+}
+
+export function PrepSubjectList({ preparationId, sessions, onRegister }: PrepSubjectListProps) {
   const { data, actions } = useAppData();
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<PrepSubject | null>(null);
@@ -56,30 +73,70 @@ export function PrepSubjectList({ preparationId }: { preparationId: string }) {
   const subjects = data.prepSubjects.filter((s) => s.preparationId === preparationId);
 
   return (
-    <section className="card space-y-3">
-      <div className="flex items-center justify-between">
-        <h2 className="section-title">Matérias da preparação</h2>
+    <section className="space-y-4" aria-labelledby="prep-subjects-title">
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="prep-subjects-title" className="section-title flex items-center gap-2 text-accent before:h-5 before:w-1 before:rounded-full before:bg-accent">
+          Matérias da preparação
+        </h2>
         <button type="button" className="btn" onClick={() => setCreating(true)}>
-          <Plus size={16} /> Adicionar
+          <Plus size={16} /> Adicionar matéria
         </button>
       </div>
+
       {subjects.length === 0 ? (
-        <p className="text-sm text-muted">Adicione as matérias desta preparação para registrar questões.</p>
+        <EmptyState>Adicione as matérias desta preparação para registrar questões.</EmptyState>
       ) : (
-        <ul className="flex flex-wrap gap-2">
-          {subjects.map((s) => (
-            <li key={s.id} className="flex items-center gap-1 rounded-full border border-border bg-bg py-1 pl-3 pr-1 text-sm">
-              {s.name}
-              <button type="button" className="btn-icon h-7 w-7" aria-label={`Editar ${s.name}`} onClick={() => setEditing(s)}>
-                <Pencil size={14} />
-              </button>
-              <button type="button" className="btn-icon h-7 w-7" aria-label={`Excluir ${s.name}`} onClick={() => setDeleting(s)}>
-                <Trash2 size={14} />
-              </button>
-            </li>
-          ))}
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {subjects.map((s) => {
+            const totals = questionTotals(sessions.filter((x) => x.prepSubjectId === s.id));
+            const pct = totals.rate === null ? 0 : Math.round(totals.rate * 100);
+            return (
+              <li key={s.id} className="card flex flex-col gap-4">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="min-w-0 truncate font-semibold" title={s.name}>{s.name}</h3>
+                  <span className={`text-xl font-bold tabular-nums ${totals.rate === null ? "text-muted" : "text-cyan"}`}>
+                    {formatPercent(totals.rate)}
+                  </span>
+                </div>
+                <div>
+                  <div
+                    className="h-2.5 overflow-hidden rounded-full bg-surface-2"
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={pct}
+                    aria-label={`Aproveitamento em ${s.name}`}
+                  >
+                    <div
+                      className={`h-full rounded-full transition-all duration-500 ${totals.rate === null ? "" : rateTone(totals.rate)}`}
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                  <p className="mt-2 text-xs text-muted">
+                    {totals.answered === 0
+                      ? "Nenhuma questão registrada"
+                      : `${totals.correct} acertos · ${totals.wrong} erros · ${totals.answered} respondidas`}
+                  </p>
+                </div>
+                <div className="mt-auto flex items-center justify-between gap-2">
+                  <button type="button" className="btn btn-primary" onClick={() => onRegister(s.id)}>
+                    <ListPlus size={16} /> Registrar questões
+                  </button>
+                  <div className="flex">
+                    <button type="button" className="btn-icon" aria-label={`Editar ${s.name}`} onClick={() => setEditing(s)}>
+                      <Pencil size={16} />
+                    </button>
+                    <button type="button" className="btn-icon" aria-label={`Excluir ${s.name}`} onClick={() => setDeleting(s)}>
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       )}
+
       {creating && <PrepSubjectForm preparationId={preparationId} onClose={() => setCreating(false)} />}
       {editing && <PrepSubjectForm preparationId={preparationId} prepSubject={editing} onClose={() => setEditing(null)} />}
       {deleting && (

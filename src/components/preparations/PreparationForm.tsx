@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { useAppData } from "@/context/AppDataContext";
@@ -48,63 +47,5 @@ export function PreparationForm({
         </div>
       </form>
     </Modal>
-  );
-}
-
-export interface ArchivedPreparation {
-  id: string;
-  name: string;
-}
-
-interface PreparationListProps {
-  selectedId: string | null;
-  archived: ArchivedPreparation[];
-  onSelect: (id: string) => void;
-}
-
-export function PreparationList({ selectedId, archived, onSelect }: PreparationListProps) {
-  const { data } = useAppData();
-  const [creating, setCreating] = useState(false);
-
-  const itemClass = (id: string) =>
-    `w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors ${
-      selectedId === id ? "border-accent bg-surface-2 text-cyan" : "border-border hover:border-accent"
-    }`;
-
-  return (
-    <div className="space-y-3">
-      <button type="button" className="btn btn-primary w-full" onClick={() => setCreating(true)}>
-        <Plus size={16} /> Nova preparação
-      </button>
-      <ul className="space-y-2">
-        {data.preparations.map((p) => (
-          <li key={p.id}>
-            <button type="button" className={itemClass(p.id)} onClick={() => onSelect(p.id)}>
-              <span className="block font-medium">{p.name}</span>
-              <span className="text-xs text-muted">
-                {PREPARATION_KINDS.find((k) => k.value === p.kind)?.label}
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      {archived.length > 0 && (
-        <div className="space-y-2">
-          <h3 className="pt-2 text-xs font-semibold uppercase tracking-wide text-muted">
-            Excluídas (histórico)
-          </h3>
-          <ul className="space-y-2">
-            {archived.map((p) => (
-              <li key={p.id}>
-                <button type="button" className={itemClass(p.id)} onClick={() => onSelect(p.id)}>
-                  {p.name}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {creating && <PreparationForm onClose={() => setCreating(false)} />}
-    </div>
   );
 }
