@@ -11,6 +11,12 @@ import {
   type ReactNode,
 } from "react";
 import { useAppData } from "@/context/AppDataContext";
+import { audioEngine, type AmbientMode } from "@/lib/audio/engine";
+import {
+  updateAudioPreferences,
+  useAudioPreferences,
+  type AudioPreferences,
+} from "@/lib/audio/preferences";
 import type { Subject, Task } from "@/types";
 
 export type Phase = "study" | "break";
@@ -19,6 +25,19 @@ export type TimerStatus = "idle" | "running" | "paused";
 interface Target {
   subjectId: string | null;
   taskId: string | null;
+}
+
+/** Controles de áudio expostos ao painel de sons. */
+export interface PomodoroAudio {
+  preferences: AudioPreferences;
+  update(patch: Partial<AudioPreferences>): void;
+  /** Toca o sino uma vez, para o usuário testar volume e som */
+  testBell(): void;
+  /** Pré-escuta do som ambiente fora de um ciclo de estudo */
+  previewing: boolean;
+  togglePreview(): void;
+  /** O navegador bloqueou (ou não conseguiu reproduzir) o som ambiente */
+  ambientBlocked: boolean;
 }
 
 interface PomodoroContextValue {
@@ -39,6 +58,7 @@ interface PomodoroContextValue {
   pause(): void;
   resume(): void;
   restart(): void;
+  audio: PomodoroAudio;
 }
 
 const PomodoroContext = createContext<PomodoroContextValue | null>(null);
@@ -57,6 +77,12 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<TimerStatus>("idle");
   const [remainingMs, setRemainingMs] = useState(0);
   const [cycleMs, setCycleMs] = useState(0);
+  const audioPrefs = useAudioPreferences();
+  const [previewing, setPreviewing] = useState(false);
+  const [ambientBlocked, setAmbientBlocked] = useState(false);
+  const audioPrefsRef = useRef(audioPrefs);
+  const cycleToken = useRef(0); // identifica o ciclo em andamento
+  const ringedToken = useRef(0); // último ciclo cujo sino já tocou
   // Seleção feita pelo usuário; enquanto não houver, vale a última usada (FR-012a).
   const [chosen, setChosen] = useState<Target | null>(null);
   const [finished, setFinished] = useState(false);
@@ -84,6 +110,12 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
   }, [data.subjects, task, target.subjectId]);
 
   const completeCycle = useCallback(() => {
+    // Um único sino por finalização, mesmo que o fim seja detectado mais de uma vez.
+    if (ringedToken.current !== cycleToken.current) {
+      ringedToken.current = cycleToken.current;
+      if (audioPrefsRef.current.bellEnabled) audioEngine.playBell(audioPrefsRef.current.bellVolume);
+    }
+    setPreviewing(false);
     if (phase === "study") {
       const current = cycle.current;
       const owner = current ? data.subjects.find((s) => s.id === current.subjectId) : null;
@@ -125,6 +157,43 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
   const shownMs = status === "idle" ? idleMs : remainingMs;
   const totalMs = status === "idle" ? idleMs : cycleMs;
 
+  // Preferências sempre atuais para o sino, sem recriar o temporizador a cada ajuste.
+  useEffect(() => {
+    audioPrefsRef.current = audioPrefs;
+  }, [audioPrefs]);
+
+  // Som ambiente: toca no estudo em andamento, pausa com o Pomodoro, para ao terminar/reiniciar.
+  useEffect(() => {
+    const studying = status === "running" && phase === "study";
+    const mode: AmbientMode =
+      studying || (status === "idle" && previewing) ? "play" : status === "paused" ? "pause" : "stop";
+    audioEngine.syncAmbient(audioPrefs.ambient, audioPrefs.ambientVolume, mode, {
+      onPlaying: () => setAmbientBlocked(false),
+      onBlocked: () => setAmbientBlocked(true),
+    });
+  }, [status, phase, previewing, audioPrefs.ambient, audioPrefs.ambientVolume]);
+
+  const updateAudio = useCallback((patch: Partial<AudioPreferences>) => {
+    if (patch.ambient === "none") setPreviewing(false);
+    if (patch.ambient !== undefined) setAmbientBlocked(false);
+    updateAudioPreferences(patch);
+  }, []);
+
+  const testBell = useCallback(() => {
+    audioEngine.unlock();
+    audioEngine.playBell(audioPrefsRef.current.bellVolume);
+  }, []);
+
+  const togglePreview = useCallback(() => {
+    audioEngine.unlock();
+    setPreviewing((on) => !on);
+  }, []);
+
+  const audio = useMemo<PomodoroAudio>(
+    () => ({ preferences: audioPrefs, update: updateAudio, testBell, previewing, togglePreview, ambientBlocked }),
+    [audioPrefs, updateAudio, testBell, previewing, togglePreview, ambientBlocked],
+  );
+
   // Título da aba avisa andamento e fim do ciclo.
   useEffect(() => {
     const base = "Cronograma Orgânico";
@@ -142,6 +211,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
 
   const begin = useCallback(
     (ms: number) => {
+      cycleToken.current += 1;
       endsAt.current = Date.now() + ms;
       setRemainingMs(ms);
       setCycleMs(ms);
@@ -152,6 +222,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
   );
 
   const start = useCallback(() => {
+    audioEngine.unlock(); // dentro do clique: libera o áudio para o sino do fim do ciclo
     setError(null);
     if (phase === "study") {
       if (!subject) {
@@ -161,6 +232,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
       cycle.current = { subjectId: subject.id, taskId: task?.id ?? null, minutes: studyMinutes };
       begin(studyMinutes * 60_000);
     } else {
+      setPreviewing(false); // o som ambiente só acompanha o estudo
       begin(breakMinutes * 60_000);
     }
   }, [phase, subject, task, studyMinutes, breakMinutes, begin]);
@@ -173,6 +245,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
 
   const resume = useCallback(() => {
     if (status !== "paused") return;
+    audioEngine.unlock();
     endsAt.current = Date.now() + remainingMs;
     setStatus("running");
   }, [status, remainingMs]);
@@ -180,6 +253,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
   const restart = useCallback(() => {
     // Ciclo interrompido não gera Pomodoro nem tempo estudado (FR-016b).
     cycle.current = null;
+    setPreviewing(false);
     setStatus("idle");
     setFinished(false);
     setError(null);
@@ -214,8 +288,9 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
       pause,
       resume,
       restart,
+      audio,
     }),
-    [phase, status, shownMs, totalMs, subject, task, finished, error, selectSubject, selectTask, start, pause, resume, restart],
+    [phase, status, shownMs, totalMs, subject, task, finished, error, selectSubject, selectTask, start, pause, resume, restart, audio],
   );
 
   return <PomodoroContext.Provider value={value}>{children}</PomodoroContext.Provider>;

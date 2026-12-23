@@ -1,5 +1,6 @@
 "use client";
 
+import { SoundPanel } from "@/components/pomodoro/SoundPanel";
 import { TaskList } from "@/components/pomodoro/TaskList";
 import { TimerPanel } from "@/components/pomodoro/TimerPanel";
 import { TimerSettings } from "@/components/pomodoro/TimerSettings";
@@ -17,7 +18,10 @@ export default function PomodoroPage() {
           <TimerPanel />
           <TaskList />
         </div>
-        <TimerSettings />
+        <div className="space-y-4">
+          <TimerSettings />
+          <SoundPanel />
+        </div>
       </div>
     </>
   );

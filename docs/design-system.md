@@ -85,6 +85,10 @@ Classes em `@layer components` (`globals.css`). Todos têm foco visível global
 | Estado vazio | `EmptyState` | cartão tracejado com orientação |
 | Modal | `Modal` / `ConfirmDialog` | fundo grafite 45 %, folha inferior no celular, `Esc` fecha |
 | Navegação | `Sidebar` / `MobileNav` | grafite; ativo em ardósia com texto marfim |
+| Interruptor | `Switch` | `role="switch"`; ligado em grafite, desligado em areia suave; 150 ms |
+| Escolha única | `.choice` (em `role="radiogroup"`) | selecionada em grafite; setas do teclado trocam a opção |
+| Controle deslizante | `.range` | cor de acento ardósia; sempre com `aria-label` e valor em texto |
+| Painel de sons | `SoundPanel` | ver [audio.md](audio.md) |
 
 Gráficos (Recharts): barras de tempo em taupe, acertos em oliva, erros em terracota, evolução em
 ardósia, grade `--line`, tooltips em papel. Distribuição por matéria usa a cor da própria matéria.
